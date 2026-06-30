@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMBIAR LA REALIDAD - Repositorio de Accesibilidad</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilos de Accesibilidad Personalizables */
+        .text-size-1 { font-size: 0.9rem; }
+        .text-size-2 { font-size: 1rem; }
+        .text-size-3 { font-size: 1.15rem; }
+        .text-size-4 { font-size: 1.3rem; }
+
+        /* Fuente amigable para Dislexia (Comic Sans se usa académicamente por sus caracteres asimétricos y legibilidad) */
+        .font-dyslexic {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif !important;
+            word-spacing: 0.18em !important;
+            letter-spacing: 0.05em !important;
+            line-height: 1.6 !important;
+        }
+
+        /* Alto Contraste Alternativo (Fondo negro, texto amarillo/blanco, bordes definidos) */
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast .bg-card-header {
+            background-color: #111111 !important;
+            border-bottom: 2px solid #facc15 !important;
+        }
+        .high-contrast .card-bg {
+            background-color: #1a1a1a !important;
+            border: 2px solid #facc15 !important;
+            color: #ffffff !important;
+        }
+        .high-contrast .text-accent {
+            color: #facc15 !important;
+        }
+        .high-contrast .btn-primary {
+            background-color: #facc15 !important;
+            color: #000000 !important;
+            border: 2px solid #ffffff !important;
+        }
+        .high-contrast .badge {
+            background-color: #facc15 !important;
+            color: #000000 !important;
+            font-weight: bold !important;
+        }
+
+        /* Animaciones suaves */
+        .transition-all-custom {
+            transition: all 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-full transition-all-custom" id="main-body">
+
+    <!-- BARRA DE ACCESIBILIDAD SUPERIOR (Fija y Accesible) -->
+    <div class="bg-slate-900 text-white py-2 px-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-2">
+                <i data-lucide="accessibility" class="text-emerald-400 w-5 h-5 animate-pulse"></i>
+                <span class="font-bold tracking-wide">PANEL DE ACCESIBILIDAD:</span>
+            </div>
+            
+            <div class="flex flex-wrap items-center gap-4">
+                <!-- Ajuste de Letra -->
+                <div class="flex items-center gap-1.5">
+                    <span>Tamaño de Texto:</span>
+                    <button onclick="changeFontSize(-1)" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded font-bold border border-slate-700" title="Reducir texto">A-</button>
+                    <button onclick="changeFontSize(1)" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded font-bold border border-slate-700" title="Aumentar texto">A+</button>
+                </div>
+
+                <!-- Tipo de Letra Dislexia -->
+                <button onclick="toggleDyslexiaFont()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded border border-slate-700 flex items-center gap-1" id="dyslexia-btn">
+                    <i data-lucide="type" class="w-4 h-4"></i>
+                    <span>Modo Dislexia</span>
+                </button>
+
+                <!-- Modo Alto Contraste -->
+                <button onclick="toggleHighContrast()" class="bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded border border-slate-700 flex items-center gap-1" id="contrast-btn">
+                    <i data-lucide="contrast" class="w-4 h-4"></i>
+                    <span>Alto Contraste</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white py-10 px-6 text-center border-b-4 border-emerald-500 bg-card-header">
+        <div class="max-w-5xl mx-auto">
+            <div class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
+                Proyecto Institucional Colaborativo
+            </div>
+            <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-2 text-accent">CAMBIAR LA REALIDAD</h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-6">
+                Repositorio Ciudadano de Herramientas Tecnológicas y Aplicaciones para la Accesibilidad e Inclusión Social.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-white/5 p-4 rounded-xl border border-white/10 text-xs md:text-sm text-slate-300">
+                <div class="flex items-center justify-center gap-2">
+                    <i data-lucide="school" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Instituto Privado Mixto San Agustín</span>
+                </div>
+                <div class="flex items-center justify-center gap-2 border-y md:border-y-0 md:border-x border-white/10 py-2 md:py-0">
+                    <i data-lucide="code" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Informática - 3er Año</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i data-lucide="user" class="w-4 h-4 text-emerald-400"></i>
+                    <span>Profesor Pérez Lucas Enzo</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ESTADÍSTICAS RÁPIDAS (DASHBOARD) -->
+    <section class="max-w-7xl mx-auto w-full px-4 mt-8">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 text-center card-bg">
+                <div class="text-2xl md:text-3xl font-black text-slate-900 text-accent" id="total-count">0</div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Herramientas</div>
+            </div>
+            <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 text-center card-bg">
+                <div class="text-xl font-bold text-purple-700 text-accent" id="visual-count">0</div>
+                <div class="text-xs text-purple-600 font-semibold flex items-center justify-center gap-1">
+                    <span>👁️</span> Visual
+                </div>
+            </div>
+            <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 text-center card-bg">
+                <div class="text-xl font-bold text-blue-700 text-accent" id="motor-count">0</div>
+                <div class="text-xs text-blue-600 font-semibold flex items-center justify-center gap-1">
+                    <span>♿</span> Motriz
+                </div>
+            </div>
+            <div class="bg-teal-50 p-3 rounded-xl border border-teal-100 text-center card-bg">
+                <div class="text-xl font-bold text-teal-700 text-accent" id="audio-count">0</div>
+                <div class="text-xs text-teal-600 font-semibold flex items-center justify-center gap-1">
+                    <span>🧏</span> Auditiva
+                </div>
+            </div>
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-100 col-span-2 md:col-span-1 text-center card-bg">
+                <div class="text-xl font-bold text-amber-700 text-accent" id="cognitive-count">0</div>
+                <div class="text-xs text-amber-600 font-semibold flex items-center justify-center gap-1">
+                    <span>🧠</span> Cognitiva
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREA PRINCIPAL: BUSCADOR Y FILTROS -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-8">
+        
+        <!-- Controles de búsqueda y filtros -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mb-8 card-bg">
+            <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
+                
+                <!-- Buscador de texto -->
+                <div class="relative w-full lg:w-1/3">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </span>
+                    <input type="text" id="search-input" onkeyup="filterTools()" placeholder="Buscar app, función, palabra clave..." class="w-full pl-10 pr-4 py-3 bg-slate-100 border-0 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:bg-white text-slate-800 transition-all shadow-inner">
+                </div>
+
+                <!-- Filtros por Categoría -->
+                <div class="flex flex-wrap gap-2 w-full lg:w-auto justify-start lg:justify-end">
+                    <button onclick="setCategoryFilter('all')" id="btn-cat-all" class="px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-indigo-600 text-white shadow-md active-filter">
+                        Ver Todo
+                    </button>
+                    <button onclick="setCategoryFilter('visual')" id="btn-cat-visual" class="px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-slate-100 text-slate-600 hover:bg-purple-100 hover:text-purple-700">
+                        👁️ Visual
+                    </button>
+                    <button onclick="setCategoryFilter('motor')" id="btn-cat-motor" class="px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-blue-700">
+                        ♿ Motriz
+                    </button>
+                    <button onclick="setCategoryFilter('audio')" id="btn-cat-audio" class="px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-slate-100 text-slate-600 hover:bg-teal-100 hover:text-teal-700">
+                        🧏 Auditiva
+                    </button>
+                    <button onclick="setCategoryFilter('cognitive')" id="btn-cat-cognitive" class="px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-700">
+                        🧠 Cognitiva
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtro de Plataforma -->
+            <div class="flex flex-wrap gap-2 mt-4 items-center border-t border-slate-100 pt-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-2">Dispositivo / Plataforma:</span>
+                <button onclick="setPlatformFilter('all')" id="btn-plat-all" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-200 text-slate-700 active-plat">Todos</button>
+                <button onclick="setPlatformFilter('Android')" id="btn-plat-android" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800">Celular (Android)</button>
+                <button onclick="setPlatformFilter('iOS')" id="btn-plat-ios" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-indigo-100 hover:text-indigo-800">Celular (iOS)</button>
+                <button onclick="setPlatformFilter('Web')" id="btn-plat-web" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-sky-100 hover:text-sky-800">Página Web / Extensión</button>
+                <button onclick="setPlatformFilter('Windows')" id="btn-plat-windows" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-blue-100 hover:text-blue-800">Computadora (PC / Mac)</button>
+                <button onclick="toggleFavoritesOnly()" id="btn-fav-only" class="ml-auto px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center gap-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-600"></i>
+                    <span>Ver Favoritos</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- REPOSITORIO DE TARJETAS (GRID) -->
+        <div id="tools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dinámico mediante JS -->
+        </div>
+
+        <!-- Sin resultados -->
+        <div id="no-results" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 card-bg">
+            <i data-lucide="info" class="w-12 h-12 mx-auto text-slate-400 mb-3"></i>
+            <h3 class="text-lg font-bold">No se encontraron herramientas</h3>
+            <p class="text-slate-500 mt-1">Prueba cambiando los términos de búsqueda o quitando filtros.</p>
+        </div>
+
+        <!-- SECCIÓN: COLABORACIÓN CIUDADANA / AGREGAR NUEVAS -->
+        <section class="mt-16 bg-gradient-to-br from-indigo-900 to-slate-900 rounded-3xl p-8 text-white shadow-xl bg-card-header">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="bg-emerald-500 text-slate-950 font-bold px-3 py-1 rounded-full text-xs uppercase tracking-wide">¡Participá en la Feria!</span>
+                    <h2 class="text-3xl font-black mt-4 mb-3 text-accent">¿Conocés otra herramienta?</h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Para la Feria de Ciencias, queremos que este repositorio sea colaborativo. Si conocés una página web, extensión o aplicación de accesibilidad que no esté listada, completá el formulario. ¡Se agregará inmediatamente a la base de datos local para que otros la vean en pantalla!
+                    </p>
+                    <div class="flex items-center gap-4 text-sm text-slate-400">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="check-circle" class="text-emerald-400 w-4 h-4"></i>
+                            <span>Actualización instantánea</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="database" class="text-emerald-400 w-4 h-4"></i>
+                            <span>Persistencia local</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario -->
+                <div class="bg-white/10 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                    <form id="suggest-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Nombre de la Herramienta *</label>
+                            <input type="text" id="form-name" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-white placeholder-slate-500 text-sm focus:ring-2 focus:ring-emerald-500" placeholder="Ej: Be My Eyes">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Categoría principal *</label>
+                                <select id="form-category" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-slate-300 text-sm focus:ring-2 focus:ring-emerald-500">
+                                    <option value="visual">👁️ Discapacidad Visual</option>
+                                    <option value="motor">♿ Discapacidad Motriz</option>
+                                    <option value="audio">🧏 Discapacidad Auditiva</option>
+                                    <option value="cognitive">🧠 Neurodivergencia / Cognitiva</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Plataforma *</label>
+                                <input type="text" id="form-platform" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-white placeholder-slate-500 text-sm focus:ring-2 focus:ring-emerald-500" placeholder="Ej: App Android e iOS, Web">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Enlace / URL Oficial *</label>
+                                <input type="url" id="form-url" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-white placeholder-slate-500 text-sm focus:ring-2 focus:ring-emerald-500" placeholder="https://ejemplo.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Destinatarios *</label>
+                                <input type="text" id="form-target" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-white placeholder-slate-500 text-sm focus:ring-2 focus:ring-emerald-500" placeholder="Ej: Personas con baja visión">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Descripción Breve *</label>
+                            <textarea id="form-desc" rows="2" required class="w-full bg-slate-950/40 border border-slate-700 rounded-lg py-2 px-3 text-white placeholder-slate-500 text-sm focus:ring-2 focus:ring-emerald-500" placeholder="Explicar brevemente su función y por qué es importante."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-lg transition shadow-md flex items-center justify-center gap-2 text-sm btn-primary">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Agregar al Repositorio</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer class="bg-slate-900 text-slate-400 py-10 px-6 border-t border-slate-800 mt-auto bg-card-header">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-bold text-white text-lg flex items-center justify-center md:justify-start gap-2 text-accent">
+                    <i data-lucide="globe" class="w-5 h-5 text-emerald-400"></i>
+                    CAMBIAR LA REALIDAD
+                </p>
+                <p class="text-sm text-slate-400 mt-1">
+                    Proyecto integrado de Ciencias e Informática. 3er Año.
+                </p>
+                <p class="text-xs text-slate-500 mt-2">
+                    Julio 2026. Córdoba, Argentina.
+                </p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="resetData()" class="text-xs text-rose-500 hover:text-rose-400 underline flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Restablecer base de datos</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALLE Y CÓDIGO QR PARA DESCARGAR -->
+    <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden card-bg">
+            <div class="bg-slate-950 text-white p-5 flex items-center justify-between bg-card-header">
+                <div class="flex items-center gap-2">
+                    <span id="modal-emoji" class="text-2xl">👁️</span>
+                    <h3 id="modal-title" class="text-xl font-bold tracking-tight text-accent">Nombre de la App</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <!-- Info Técnica -->
+                <div class="space-y-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Destinatarios y Cobertura:</span>
+                        <p id="modal-target" class="text-slate-800 font-medium card-text">Ciegos o personas de baja visión</p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Plataforma:</span>
+                        <p id="modal-platform" class="text-slate-800 font-medium card-text">Celular</p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Por qué la elegimos (Descripción):</span>
+                        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed card-text">Lorem ipsum...</p>
+                    </div>
+                </div>
+
+                <!-- Código QR Interactivo de Feria de Ciencias -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row items-center gap-4 card-bg">
+                    <div class="bg-white p-2 rounded-lg border border-slate-200 flex-shrink-0">
+                        <!-- API QR gratuita, ligera y rápida en tiempo real -->
+                        <img id="modal-qr" src="" alt="Código QR para escaneo instantáneo" class="w-36 h-36">
+                    </div>
+                    <div class="text-center md:text-left space-y-1">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide inline-block badge">
+                            Escanear con tu celular
+                        </span>
+                        <h4 class="font-bold text-slate-800 text-sm pt-1 card-text">¡Llevátela puesta!</h4>
+                        <p class="text-xs text-slate-500 leading-normal card-text">
+                            Apuntá con la cámara de tu teléfono al código QR para abrir el enlace de descarga o web oficial al instante.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón de Enlace Directo -->
+                <a id="modal-link-btn" href="#" target="_blank" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition shadow-md flex items-center justify-center gap-2 btn-primary">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Ir al Sitio Web Oficial</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN DE ÉXITO -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-emerald-500 text-slate-950 font-bold px-5 py-3 rounded-xl shadow-xl flex items-center gap-2 transition-all transform translate-y-2 uppercase text-xs tracking-wider">
+        <i data-lucide="check-circle" class="w-5 h-5"></i>
+        <span id="toast-msg">Mensaje de confirmación</span>
+    </div>
+
+    <script>
+        // BASE DE DATOS LOCAL DE LAS 30 HERRAMIENTAS
+        const originalTools = [
+            { id: 1, name: "Be My Eyes", url: "https://www.bemyeyes.com", platform: "Móvil (Android / iOS)", category: "visual", target: "Personas ciegas o con baja visión", desc: "Conecta a usuarios con voluntarios globales a través de videollamadas en vivo y utiliza Inteligencia Artificial para describir objetos, leer etiquetas y brindar orientación. Se incluye porque promueve el apoyo comunitario y la autonomía." },
+            { id: 2, name: "NVDA (NonVisual Desktop Access)", url: "https://www.nvaccess.org", platform: "Computadora (Windows)", category: "visual", target: "Personas con ceguera o disminución visual severa", desc: "Un lector de pantalla de código abierto y completamente gratuito que traduce a voz o braille el contenido del sistema operativo. Se seleccionó por romper la barrera económica de los softwares licenciados." },
+            { id: 3, name: "JAWS Screen Reader", url: "https://www.freedomscientific.com/products/software/jaws/", platform: "Computadora (Windows)", category: "visual", target: "Personas con discapacidad visual severa", desc: "Uno de los lectores de pantalla profesionales más potentes del mercado. Permite una navegación fluida en entornos de oficina y es clave para la inserción laboral." },
+            { id: 4, name: "Google Lookout", url: "https://lookout.withgoogle.com", platform: "Móvil (Android)", category: "visual", target: "Personas ciegas o con baja visión", desc: "Utiliza la cámara e inteligencia artificial en tiempo real para leer documentos, identificar productos por código de barras y describir el entorno físico." },
+            { id: 5, name: "Lazarillo App", url: "https://lazarillo.app", platform: "Móvil (Android / iOS)", category: "visual", target: "Personas con discapacidad visual o movilidad reducida", desc: "Un GPS accesible que guía al usuario mediante alertas de voz detalladas sobre calles, transporte público y espacios adaptados." },
+            { id: 6, name: "Microsoft Seeing AI", url: "https://www.microsoft.com/en-us/ai/seeing-ai", platform: "Móvil (Android / iOS)", category: "visual", target: "Personas con baja visión o ceguera", desc: "Funciona como una 'computadora que habla', capaz de reconocer rostros, emociones, leer textos cortos al instante e identificar billetes." },
+            { id: 7, name: "TalkBack", url: "https://support.google.com/accessibility/android/answer/6283677", platform: "Móvil (Android integrado)", category: "visual", target: "Personas ciegas o con visión reducida", desc: "El lector de pantalla nativo de Android. Permite controlar el teléfono mediante gestos y comentarios de voz sin necesidad de ver la pantalla." },
+            { id: 8, name: "VoiceOver", url: "https://www.apple.com/accessibility/vision/", platform: "Móvil y PC (macOS / iOS nativo)", category: "visual", target: "Personas ciegas o con baja visión", desc: "El lector de pantalla integrado por excelencia en productos Apple. Se incluye por su altísima usabilidad y diseño integrado desde fábrica." },
+            { id: 9, name: "TapTapSee", url: "https://taptapseeapp.com", platform: "Móvil (Android / iOS)", category: "visual", target: "Personas ciegas o con problemas visuales", desc: "Toma fotos a cualquier objeto en cualquier ángulo e indica qué es con voz alta. Ideal para clasificar latas, ropa o medicamentos en el hogar." },
+            { id: 10, name: "Envision AI", url: "https://www.letsenvision.com", platform: "Móvil (Android / iOS) / Gafas inteligentes", category: "visual", target: "Personas con discapacidad visual", desc: "Software de reconocimiento ultra veloz que extrae texto de documentos y se integra a gafas inteligentes (wearables), representando el futuro de la asistencia." },
+            { id: 11, name: "Wheelmap", url: "https://wheelmap.org", platform: "Página Web / Móvil", category: "motor", target: "Usuarios de sillas de ruedas o personas con movilidad reducida", desc: "Mapa colaborativo mundial donde se califica la accesibilidad de rampas, accesos y baños públicos. Gran herramienta de concientización ciudadana." },
+            { id: 12, name: "Voice Access", url: "https://support.google.com/accessibility/android/answer/6151848", platform: "Móvil (Android)", category: "motor", target: "Personas con parálisis o limitaciones motoras severas", desc: "Permite controlar por completo el celular a través de comandos de voz simples, reemplazando la interacción con los dedos por control de lenguaje." },
+            { id: 13, name: "Google Maps (Accesibilidad)", url: "https://maps.google.com", platform: "Página Web / Móvil", category: "motor", target: "Personas con movilidad reducida y cochecitos", desc: "Incluye la función de 'Lugares accesibles' indicando rampas de acceso, baños adaptados y rutas de transporte público sin escaleras." },
+            { id: 14, name: "EVA Facial Mouse PRO", url: "https://easeapps.xyz/es/eva/", platform: "Móvil / Tablet (Android)", category: "motor", target: "Amputaciones, parálisis cerebral o lesiones medulares", desc: "Usa la cámara frontal para seguir el rostro del usuario, moviendo un puntero en pantalla únicamente con los movimientos de la cabeza." },
+            { id: 15, name: "Mouse4all", url: "https://mouse4all.com", platform: "Móvil / Tablet (Android con hardware)", category: "motor", target: "Personas con severas limitaciones de movimiento", desc: "Habilita el uso completo de una tablet usando pulsadores de pie, rodilla o barbilla con un barrido en pantalla." },
+            { id: 16, name: "AXS Map", url: "https://www.axsmap.com", platform: "Página Web / Móvil", category: "motor", target: "Personas con discapacidad motriz", desc: "Mapa de geolocalización colaborativo enfocado en auditar y puntuar específicamente el ancho de puertas y accesos comerciales." },
+            { id: 17, name: "Jaccede", url: "https://www.jaccede.com", platform: "Página Web / Móvil", category: "motor", target: "Personas con movilidad reducida, adultos mayores", desc: "Una guía interactiva detallada para planificar salidas seguras, indicando de antemano el ancho y altura de mostradores de locales." },
+            { id: 18, name: "Dictation.io", url: "https://dictation.io", platform: "Página Web", category: "motor", target: "Personas con dificultades motoras o fatiga de manos", desc: "Herramienta online gratuita con dictado por voz de altísima precisión que transcribe discursos largos a texto estructurado sin usar el teclado." },
+            { id: 19, name: "Live Transcribe (Transcripción en vivo)", url: "https://www.android.com/accessibility/live-transcribe/", platform: "Móvil (Android)", category: "audio", target: "Personas sordas o con hipoacusia", desc: "Usa el micrófono del teléfono para transcribir al instante lo que dice el entorno en letras grandes. Rompe barreras en diálogos presenciales." },
+            { id: 20, name: "Signly", url: "https://signly.co", platform: "Página Web (Extensión)", category: "audio", target: "Personas sordas cuya lengua nativa es señas", desc: "Extensión para sitios web que superpone videos con intérpretes de Lengua de Señas, reconociendo que el texto no siempre es su primera lengua." },
+            { id: 21, name: "Ava", url: "https://www.ava.me", platform: "Computadora / Móvil", category: "audio", target: "Personas con pérdida auditiva en reuniones", desc: "Subtitula conversaciones grupales en tiempo real, identificando con colores a cada participante. Ideal para aulas mixtas." },
+            { id: 22, name: "RogerVoice", url: "https://rogervoice.com", platform: "Móvil (Android / iOS)", category: "audio", target: "Personas sordas o dificultades del habla", desc: "Convierte llamadas telefónicas tradicionales a texto instantáneo en pantalla, y permite responder por teclado sintetizando el texto a voz." },
+            { id: 23, name: "Petralex", url: "https://petralex.pro", platform: "Móvil (Android / iOS)", category: "audio", target: "Personas con hipoacusia leve a moderada", desc: "Transforma tu teléfono y auriculares corrientes en audífonos adaptados gracias a una prueba integrada y amplificador de frecuencias." },
+            { id: 24, name: "Spreadthesign", url: "https://www.spreadthesign.com", platform: "Página Web / Móvil", category: "audio", target: "Personas sordas, familias y docentes de señas", desc: "El mayor diccionario internacional de lengua de señas del mundo. Excelente recurso visual con videos demostrativos multilingües." },
+            { id: 25, name: "Proloquo2Go", url: "https://www.assistiveware.com/products/proloquo2go", platform: "Móvil / Tablet (iOS)", category: "cognitive", target: "Personas no verbales (Autismo, parálisis, afasia)", desc: "Herramienta de comunicación aumentativa/alternativa basada en pictogramas inteligentes con voz sintética, diseñada para el desarrollo del habla." },
+            { id: 26, name: "Cboard", url: "https://www.cboard.io", platform: "Página Web / Móvil", category: "cognitive", target: "Niños y adultos con dificultades del habla", desc: "Tablero interactivo de comunicación aumentativa con pictogramas de código abierto, accesible desde cualquier navegador sin peso de instalación." },
+            { id: 27, name: "OTTAA Project", url: "https://www.ottaaproject.com", platform: "Móvil / Tablet (Android)", category: "cognitive", target: "Dificultades severas en comunicación verbal", desc: "Comunicador aumentativo con algoritmos predictivos que recomiendan pictogramas según el contexto y geolocalización (cocina, baño, plaza)." },
+            { id: 28, name: "ARASAAC", url: "https://arasaac.org", platform: "Página Web", category: "cognitive", target: "Discapacidad cognitiva, barreras lingüísticas", desc: "El centro de pictogramas de referencia global. Ofrece miles de recursos visuales y herramientas adaptativas libres y de uso libre para escuelas." },
+            { id: 29, name: "OpenDyslexic", url: "https://opendyslexic.org", platform: "Página Web (Fuente / Tipografía)", category: "cognitive", target: "Personas con dislexia", desc: "Tipografía libre con base más gruesa para evitar que el cerebro rote visualmente las letras, agilizando enormemente la comprensión lectora escolar." },
+            { id: 30, name: "PictoSelector", url: "https://www.pictoselector.eu", platform: "Computadora (Windows / Mac)", category: "cognitive", target: "Docentes, terapeutas y familias", desc: "Programa que facilita la creación y posterior impresión de agendas visuales impresas, tableros de rutinas diarias y recursos áulicos." }
+        ];
+
+        // Estado Global
+        let tools = [];
+        let filterCategory = 'all';
+        let filterPlatform = 'all';
+        let showFavoritesOnly = false;
+        let fontSizeLevel = 2; // de 1 a 4
+        let dyslexiaFontActive = false;
+        let highContrastActive = false;
+        let favorites = JSON.parse(localStorage.getItem('acc_favorites')) || [];
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDatabase();
+            renderDashboard();
+            renderCards();
+            lucide.createIcons();
+        });
+
+        // Almacenamiento Local (Local Storage)
+        function loadDatabase() {
+            const stored = localStorage.getItem('acc_tools');
+            if (stored) {
+                tools = JSON.parse(stored);
+            } else {
+                tools = [...originalTools];
+                localStorage.setItem('acc_tools', JSON.stringify(tools));
+            }
+        }
+
+        function resetData() {
+            if (confirm("¿Estás seguro de que querés restaurar la lista original de 30 herramientas? Se perderán las sugeridas.")) {
+                localStorage.removeItem('acc_tools');
+                favorites = [];
+                localStorage.setItem('acc_favorites', JSON.stringify(favorites));
+                loadDatabase();
+                renderDashboard();
+                renderCards();
+                showToast("Base de datos restablecida con éxito");
+            }
+        }
+
+        // Dashboard estadístico
+        function renderDashboard() {
+            document.getElementById('total-count').textContent = tools.length;
+            document.getElementById('visual-count').textContent = tools.filter(t => t.category === 'visual').length;
+            document.getElementById('motor-count').textContent = tools.filter(t => t.category === 'motor').length;
+            document.getElementById('audio-count').textContent = tools.filter(t => t.category === 'audio').length;
+            document.getElementById('cognitive-count').textContent = tools.filter(t => t.category === 'cognitive').length;
+        }
+
+        // Renderizado Dinámico de Tarjetas
+        function renderCards() {
+            const grid = document.getElementById('tools-grid');
+            const noResults = document.getElementById('no-results');
+            const query = document.getElementById('search-input').value.toLowerCase();
+            
+            grid.innerHTML = '';
+
+            // Filtrado de la lista
+            const filtered = tools.filter(tool => {
+                // Filtro por Categoría
+                const matchesCategory = (filterCategory === 'all' || tool.category === filterCategory);
+                
+                // Filtro por Plataforma
+                const matchesPlatform = (filterPlatform === 'all' || 
+                    (filterPlatform === 'Android' && tool.platform.includes('Android')) ||
+                    (filterPlatform === 'iOS' && tool.platform.includes('iOS')) ||
+                    (filterPlatform === 'Web' && (tool.platform.includes('Web') || tool.platform.includes('Página'))) ||
+                    (filterPlatform === 'Windows' && (tool.platform.includes('Computadora') || tool.platform.includes('PC'))));
+
+                // Filtro por Favoritos
+                const matchesFavorites = !showFavoritesOnly || favorites.includes(tool.id);
+
+                // Filtro por buscador (nombre, descripción, destinatarios, plataforma)
+                const matchesQuery = (
+                    tool.name.toLowerCase().includes(query) ||
+                    tool.desc.toLowerCase().includes(query) ||
+                    tool.target.toLowerCase().includes(query) ||
+                    tool.platform.toLowerCase().includes(query)
+                );
+
+                return matchesCategory && matchesPlatform && matchesFavorites && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            // Crear las tarjetas
+            filtered.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:-translate-y-1 card-bg";
+                
+                // Configurar emojis y colores por categoría
+                let categoryColorClass = "bg-slate-100 text-slate-800";
+                let categoryEmoji = "🔌";
+                let categoryText = "Accesibilidad";
+
+                if (tool.category === 'visual') {
+                    categoryColorClass = "bg-purple-100 text-purple-800";
+                    categoryEmoji = "👁️";
+                    categoryText = "Visual";
+                } else if (tool.category === 'motor') {
+                    categoryColorClass = "bg-blue-100 text-blue-800";
+                    categoryEmoji = "♿";
+                    categoryText = "Motriz";
+                } else if (tool.category === 'audio') {
+                    categoryColorClass = "bg-teal-100 text-teal-800";
+                    categoryEmoji = "🧏";
+                    categoryText = "Auditiva";
+                } else if (tool.category === 'cognitive') {
+                    categoryColorClass = "bg-amber-100 text-amber-800";
+                    categoryEmoji = "🧠";
+                    categoryText = "Cognitiva";
+                }
+
+                const isFav = favorites.includes(tool.id);
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Encabezado de la Tarjeta -->
+                        <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 bg-card-header">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${categoryColorClass} badge">
+                                <span>${categoryEmoji}</span>
+                                <span>${categoryText}</span>
+                            </span>
+                            
+                            <!-- Botón Favorito -->
+                            <button onclick="toggleFavorite(event, ${tool.id})" class="text-slate-300 hover:text-rose-500 transition-colors" title="Agregar a favoritos">
+                                <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-rose-500 text-rose-500' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Contenido -->
+                        <div class="p-5 space-y-4">
+                            <div>
+                                <h3 class="font-black text-lg text-slate-900 leading-tight hover:text-indigo-600 transition text-accent cursor-pointer" onclick="openModal(${tool.id})">
+                                    ${tool.name}
+                                </h3>
+                                <p class="text-xs font-semibold text-slate-400 mt-1 flex items-center gap-1">
+                                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                                    <span>${tool.platform}</span>
+                                </p>
+                            </div>
+
+                            <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed card-text" title="${tool.desc}">
+                                ${tool.desc}
+                            </p>
+
+                            <div class="pt-3 border-t border-slate-100/80">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Destinatarios principales:</span>
+                                <p class="text-xs font-semibold text-slate-700 mt-0.5 flex items-center gap-1 card-text">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-slate-400 flex-shrink-0"></i>
+                                    <span class="truncate">${tool.target}</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <button onclick="openModal(${tool.id})" class="flex-grow py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-slate-200 btn-secondary">
+                            <i data-lucide="qr-code" class="w-4 h-4 text-indigo-500"></i>
+                            <span>Ficha & Código QR</span>
+                        </button>
+                        <a href="${tool.url}" target="_blank" class="p-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition-all shadow-md btn-primary" title="Visitar Sitio Web Oficial">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Re-renderizar íconos de Lucide
+            lucide.createIcons();
+        }
+
+        // Filtro de Categoría
+        function setCategoryFilter(cat) {
+            filterCategory = cat;
+            
+            // Estilos activos
+            const buttons = ['all', 'visual', 'motor', 'audio', 'cognitive'];
+            buttons.forEach(b => {
+                const btn = document.getElementById(`btn-cat-${b}`);
+                if (b === cat) {
+                    btn.className = "px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-indigo-600 text-white shadow-md active-filter";
+                } else {
+                    btn.className = "px-4 py-2.5 rounded-xl font-medium transition-all text-sm bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+            });
+
+            renderCards();
+        }
+
+        // Filtro de Plataforma
+        function setPlatformFilter(plat) {
+            filterPlatform = plat;
+
+            const platforms = ['all', 'android', 'ios', 'web', 'windows'];
+            platforms.forEach(p => {
+                const btn = document.getElementById(`btn-plat-${p}`);
+                if (p === plat.toLowerCase()) {
+                    btn.className = "px-3 py-1 rounded-full text-xs font-medium bg-slate-900 text-white active-plat";
+                } else {
+                    btn.className = "px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+            });
+
+            renderCards();
+        }
+
+        // Buscador de entrada
+        function filterTools() {
+            renderCards();
+        }
+
+        // Toggle Favoritos Únicamente
+        function toggleFavoritesOnly() {
+            showFavoritesOnly = !showFavoritesOnly;
+            const btn = document.getElementById('btn-fav-only');
+            if (showFavoritesOnly) {
+                btn.className = "ml-auto px-3 py-1 rounded-full text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 flex items-center gap-1";
+            } else {
+                btn.className = "ml-auto px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center gap-1";
+            }
+            renderCards();
+        }
+
+        // Manejar el agregado de favoritos
+        function toggleFavorite(event, id) {
+            event.stopPropagation();
+            const index = favorites.indexOf(id);
+            if (index > -1) {
+                favorites.splice(index, 1);
+                showToast("Quitado de favoritos");
+            } else {
+                favorites.push(id);
+                showToast("Agregado a favoritos ❤️");
+            }
+            localStorage.setItem('acc_favorites', JSON.stringify(favorites));
+            renderCards();
+        }
+
+        // Formulario interactivo - Guardar sugerencia nueva
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const newTool = {
+                id: Date.now(), // ID Único temporal
+                name: document.getElementById('form-name').value,
+                category: document.getElementById('form-category').value,
+                platform: document.getElementById('form-platform').value,
+                url: document.getElementById('form-url').value,
+                target: document.getElementById('form-target').value,
+                desc: document.getElementById('form-desc').value
+            };
+
+            tools.push(newTool);
+            localStorage.setItem('acc_tools', JSON.stringify(tools));
+            
+            // Restablecer formulario
+            document.getElementById('suggest-form').reset();
+            
+            // Actualizar vistas
+            renderDashboard();
+            renderCards();
+            showToast("¡Herramienta sugerida agregada con éxito!");
+        }
+
+        // MODAL DE FICHA TÉCNICA Y QR
+        function openModal(id) {
+            const tool = tools.find(t => t.id === id);
+            if (!tool) return;
+
+            document.getElementById('modal-title').textContent = tool.name;
+            document.getElementById('modal-target').textContent = tool.target;
+            document.getElementById('modal-platform').textContent = tool.platform;
+            document.getElementById('modal-desc').textContent = tool.desc;
+            document.getElementById('modal-link-btn').href = tool.url;
+
+            let emoji = "🔌";
+            if (tool.category === 'visual') emoji = "👁️";
+            else if (tool.category === 'motor') emoji = "♿";
+            else if (tool.category === 'audio') emoji = "🧏";
+            else if (tool.category === 'cognitive') emoji = "🧠";
+            document.getElementById('modal-emoji').textContent = emoji;
+
+            // API de Generación de Código QR Oficial y gratuito (usado en vivo en la feria de ciencias)
+            const qrImg = document.getElementById('modal-qr');
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=10&data=${encodeURIComponent(tool.url)}`;
+
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // CONTROLES DE ACCESIBILIDAD
+
+        // 1. Tamaño del Texto
+        function changeFontSize(direction) {
+            const body = document.getElementById('main-body');
+            
+            body.classList.remove('text-size-1', 'text-size-2', 'text-size-3', 'text-size-4');
+            
+            fontSizeLevel = fontSizeLevel + direction;
+            if (fontSizeLevel < 1) fontSizeLevel = 1;
+            if (fontSizeLevel > 4) fontSizeLevel = 4;
+            
+            body.classList.add(`text-size-${fontSizeLevel}`);
+            showToast(`Tamaño de letra: Nivel ${fontSizeLevel}`);
+        }
+
+        // 2. Modo Dislexia
+        function toggleDyslexiaFont() {
+            dyslexiaFontActive = !dyslexiaFontActive;
+            const body = document.getElementById('main-body');
+            const btn = document.getElementById('dyslexia-btn');
+
+            if (dyslexiaFontActive) {
+                body.classList.add('font-dyslexic');
+                btn.classList.add('bg-indigo-600', 'text-white');
+                showToast("Modo Adaptación de Dislexia Activado");
+            } else {
+                body.classList.remove('font-dyslexic');
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                showToast("Tipografía estándar activada");
+            }
+        }
+
+        // 3. Modo de Alto Contraste
+        function toggleHighContrast() {
+            highContrastActive = !highContrastActive;
+            const body = document.getElementById('main-body');
+            const btn = document.getElementById('contrast-btn');
+
+            if (highContrastActive) {
+                body.classList.add('high-contrast');
+                btn.classList.add('bg-yellow-500', 'text-black');
+                showToast("Modo Alto Contraste Activado");
+            } else {
+                body.classList.remove('high-contrast');
+                btn.classList.remove('bg-yellow-500', 'text-black');
+                showToast("Modo Visual Normal");
+            }
+        }
+
+        // Mensaje Toast Emergente
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('hidden');
+            toast.classList.remove('translate-y-2', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
